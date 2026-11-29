@@ -30,7 +30,7 @@
     "48": "icons/icon-48.png",
     "128": "icons/icon-128.png"
   },
-  "homepage_url": "https://crawlcove.com/?utm_source=chrome&utm_medium=seo-chrome-extension",
+  "homepage_url": "https://crawlcove.com/?utm_source=chrome&utm_medium=referral&utm_campaign=seo-chrome-extension",
   "commands": {
     "_execute_action": {
       "suggested_key": {

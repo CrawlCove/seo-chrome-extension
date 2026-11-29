@@ -1,10 +1,10 @@
-<a href="https://crawlcove.com/download?utm_source=github&utm_medium=readme&utm_campaign=seo-chrome-extension"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/seo-chrome-extension.svg" width="1200" alt="seo-chrome-extension: On-page SEO checker with an AI visibility report: which AI crawlers can read the page, snippet blocks, llms.txt and extractability. Nothing leaves the browser." /></a>
+<a href="https://crawlcove.com/download?utm_source=github&utm_medium=referral&utm_campaign=seo-chrome-extension"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/seo-chrome-extension.svg" width="1200" alt="seo-chrome-extension: On-page SEO checker with an AI visibility report: which AI crawlers can read the page, snippet blocks, llms.txt and extractability. Nothing leaves the browser." /></a>
 
 # SEO Chrome extension with an AI visibility check
 
 An open-source SEO Chrome extension that audits the page you are on and also tells you whether AI answer engines can read and quote it: which AI crawlers robots.txt lets in, whether snippets are blocked from AI Overviews, whether the site has an llms.txt, and how extractable the page is for ChatGPT, Perplexity, Claude and Google AI Mode.
 
-The checks, their names and their severities are the ones the [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=seo-chrome-extension) desktop crawler uses, so the popup is a one-page preview of the full site audit.
+The checks, their names and their severities are the ones the [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=referral&utm_campaign=seo-chrome-extension) desktop crawler uses, so the popup is a one-page preview of the full site audit.
 
 **[Add to Chrome from the Chrome Web Store](https://chromewebstore.google.com/detail/lleemdcfcdhifgmaphaakihomhiiojnd)** (free, nothing leaves the browser).
 
@@ -67,7 +67,7 @@ node tests/browser/smoke.mjs      # real Chromium: content script + probe + popu
 
 ## Works with Crawl Cove
 
-The extension checks one page. [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=seo-chrome-extension) crawls the whole site, tracks AI visibility from one crawl to the next, and ranks findings by impact once Search Console is connected. Press "Crawl the whole site" in the popup to go there.
+The extension checks one page. [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=referral&utm_campaign=seo-chrome-extension) crawls the whole site, tracks AI visibility from one crawl to the next, and ranks findings by impact once Search Console is connected. Press "Crawl the whole site" in the popup to go there.
 
 ## Related tools
 
