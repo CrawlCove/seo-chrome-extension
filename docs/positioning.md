@@ -19,16 +19,18 @@ Overviews cite this page?"
    2026), so the first screenshot and the first sentence of the listing are
    this, not "view meta tags". Small AI-only extensions do exist (SAGE,
    RadarKit, Adobe AI Content Visibility Checker and about 15 more), so never
-   claim "the only" or "the first"; the defensible edge is both halves, AI and
-   on-page, in one panel under the desktop crawler's check ids.
+   claim "the only" or "the first". SAGE also runs AI and on-page checks
+   together and warns on snippet blocks (its package read on 23 Dec 2026), so
+   "both halves in one panel" is not the edge either. The edge is the desktop
+   crawler's check ids and severities, open source, and the open export format.
 2. **Same checks as the desktop crawler.** The extension is a one-page
    preview under the same ids, names and severities. That makes the upsell
    literal: "this page has it, how many of your other pages do?" One button
    goes to the full crawl.
 3. **Private and open.** No account, no analytics, no host permissions, the
-   only requests are to the site you are on, and the source is public. The
-   big-brand toolbars require logins and send browsing data. Reviewers and
-   agencies notice.
+   only requests are to the site you are on, and the source is public. Six of
+   the eight best-known extensions run on every site you visit; this one reads
+   a page only when you click (manifests read on 23 Dec 2026).
 4. **Exports in an open format.** Markdown for a client note; JSON that the
    Sheets importer, JS library and MCP server already read.
 
