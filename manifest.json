@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Crawl Cove SEO Checker + AI Visibility",
   "short_name": "Crawl Cove",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "On-page SEO checker with an AI visibility report: metas, headings, schema, links, vitals, keyword, which AI crawlers can read it.",
   "minimum_chrome_version": "116",
   "permissions": [

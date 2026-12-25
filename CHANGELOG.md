@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.1 (2026-12-25)
+
+- Word count reads Chinese, Japanese, Thai, Lao, Khmer and Burmese. These have
+  no spaces between words, so a full page came out as a dozen words and was
+  called thin.
+- The focus keyword check finds words written in those scripts, and no longer
+  breaks Hindi, Bengali or Tamil words at their vowel signs.
+
 ## 1.2.0 (2026-12-25)
 
 Checked against 650 real business pages and 1,681 real robots.txt files.

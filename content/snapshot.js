@@ -32,9 +32,16 @@
 
   // Visible body words. innerText follows CSS, so script, style, noscript and
   // display:none content are already excluded; nothing on the page is touched.
-  const wordCount = doc.body
-    ? (doc.body.innerText || '').split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length
-    : 0
+  /* words:start */
+  function countWords(text) {
+    const unspaced = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u
+    if (!unspaced.test(text)) return text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length
+    let n = 0
+    for (const s of new Intl.Segmenter('en', { granularity: 'word' }).segment(text)) if (s.isWordLike) n++
+    return n
+  }
+  /* words:end */
+  const wordCount = doc.body ? countWords(doc.body.innerText || '') : 0
 
   const VAGUE = new Set(['click here', 'here', 'read more', 'more', 'learn more', 'link', 'this', 'this page', 'continue', 'details'])
   const anchors = [...doc.querySelectorAll('a[href]')]
