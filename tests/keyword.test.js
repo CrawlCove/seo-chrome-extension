@@ -52,13 +52,23 @@ test('inspectSchema reports missing required and recommended properties', () => 
   assert.equal(r.blocks, 2)
   assert.equal(r.invalid, 1)
   const art = r.items.find((i) => i.type === 'Article')
-  assert.deepEqual(art.missingRequired, ['image', 'datePublished'])
-  assert.deepEqual(art.missingRecommended, ['dateModified', 'publisher'])
+  assert.deepEqual(art.missingRequired, [])
+  assert.deepEqual(art.missingRecommended, ['image', 'datePublished', 'dateModified'])
   assert.deepEqual(r.items.find((i) => i.type === 'Person').missingRequired, ['name'])
   assert.deepEqual(r.items.find((i) => i.type === 'Offer').missingRequired, ['priceCurrency'])
   assert.deepEqual(r.items.find((i) => i.type === 'Question').missingRequired, [])
   assert.equal(r.items.find((i) => i.type === 'ThingNobodyKnows').known, false)
   assert.deepEqual(r.richResultTypes, ['Article', 'Product', 'FAQPage'])
+})
+
+test('inspectSchema asks only for what Google asks for, in context', () => {
+  const missing = (node) => inspectSchema([JSON.stringify(node)]).items.filter((i) => i.missingRequired.length).map((i) => `${i.type}: ${i.missingRequired}`)
+  assert.deepEqual(missing({ '@type': 'Organization', name: 'X' }), [])
+  assert.deepEqual(missing({ '@type': 'RealEstateAgent', name: 'X', address: 'Y', makesOffer: [{ '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Lettings' } }], aggregateRating: { '@type': 'AggregateRating', ratingValue: 4.9, reviewCount: 12 }, review: [{ '@type': 'Review', author: 'A', reviewRating: { '@type': 'Rating', ratingValue: 5 } }] }), [])
+  assert.deepEqual(missing({ '@type': 'WebPage', name: 'P', isPartOf: { '@type': 'WebSite', '@id': '#site' }, publisher: { '@type': 'LocalBusiness', name: 'X' } }), [])
+  assert.deepEqual(missing({ '@type': 'Product', name: 'P', offers: { '@type': 'Offer', priceSpecification: { price: 1 } } }), [])
+  assert.deepEqual(missing({ '@type': 'LegalService', name: 'X' }), ['LegalService: address'])
+  assert.deepEqual(missing({ '@type': 'AggregateRating', ratingValue: 5 }), ['AggregateRating: ratingCount or reviewCount'])
 })
 
 test('quickLinks prefill the current URL and host', () => {

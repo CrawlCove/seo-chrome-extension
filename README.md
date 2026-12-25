@@ -17,7 +17,7 @@ More: [Page](docs/screenshots/popup-page.png), [Keyword](docs/screenshots/popup-
 **AI answer visibility** (the part the big SEO toolbars do not check)
 
 - **Extractability score, 0 to 100**: can a model lift a self-contained answer from this page? Scored on answer-first structure, question-shaped sections, FAQ markup, a table in structured data, and article date + author in structured data. Same formula (1.0.0) as the desktop app.
-- **23 AI crawlers, allowed or blocked**, read from the site's robots.txt with the page's own path applied. Grouped by purpose, because the purposes differ: AI search crawlers (OAI-SearchBot, Claude-SearchBot, PerplexityBot…) decide whether you get cited; user fetchers (ChatGPT-User, Claude-User…) open a page when someone asks about it; training crawlers (GPTBot, ClaudeBot, Google-Extended…) are an opt-out choice, not a problem.
+- **24 AI crawlers, allowed or blocked**, read from the site's robots.txt with the page's own path applied. Grouped by purpose, because the purposes differ: AI search crawlers (OAI-SearchBot, Claude-SearchBot, PerplexityBot…) decide whether you get cited; user fetchers (ChatGPT-User, Claude-User…) open a page when someone asks about it; training crawlers (GPTBot, ClaudeBot, Google-Extended…) are an opt-out choice, not a problem.
 - **Snippet blocks**: `nosnippet` or `max-snippet:0` in the robots meta, the googlebot meta or the X-Robots-Tag header removes the page from AI Overviews and AI Mode as well as its search snippet.
 - **llms.txt** present or missing.
 

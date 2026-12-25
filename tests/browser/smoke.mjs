@@ -80,7 +80,7 @@ try {
   const ids = result.findings.map((x) => x.checkId)
   for (const want of ['ai-bot-access', 'ai-snippet-blocked', 'ai-llms-txt', 'ai-author-authority', 'ai-content-freshness', 'schema-validity', 'heading-order', 'image-alt', 'nofollow-internal-link', 'non-descriptive-anchor-text', 'thin-content']) assert.ok(ids.includes(want), want)
   assert.equal(result.ai.bots.find((b) => b.token === 'GPTBot').rootBlocked, true)
-  assert.equal(result.ai.searchBotsAllowed, 7)
+  assert.equal(result.ai.searchBotsAllowed, 8)
   assert.equal(result.ai.extractability.subScores.faqSchema, true)
 
   // Popup render with chrome.* stubbed to return the real snapshot + probe.
@@ -103,7 +103,7 @@ try {
   assert.deepEqual(errors, [])
   assert.equal(await popup.textContent('#score'), String(result.ai.extractability.score))
   assert.equal((await popup.$$('#findings li')).length, result.findings.length)
-  assert.equal(await popup.textContent('#bots-count'), '7/7 allowed')
+  assert.equal(await popup.textContent('#bots-count'), '8/8 allowed')
   mkdirSync(join(ROOT, 'docs/screenshots'), { recursive: true })
   await popup.screenshot({ path: join(ROOT, 'docs/screenshots/popup-findings.png'), fullPage: true })
   await popup.click('[data-tab="page"]')

@@ -12,7 +12,7 @@ test('a well-formed article has no findings', () => {
   assert.deepEqual(ids(r), [])
   assert.equal(r.ai.extractability.score, 65)
   assert.equal(r.ai.llmsTxt, 'present')
-  assert.equal(r.ai.searchBotsAllowed, 7)
+  assert.equal(r.ai.searchBotsAllowed, 8)
 })
 
 test('every finding carries a title, a severity and a fix link', () => {
@@ -46,7 +46,7 @@ test('a path-only block for AI search crawlers is a medium finding', () => {
 
 test('training-only blocks do not count against AI search reach', () => {
   const r = runChecks(page(), site({ robotsTxt: 'User-agent: GPTBot\nUser-agent: ClaudeBot\nDisallow: /\n' }))
-  assert.equal(r.ai.searchBotsAllowed, 7)
+  assert.equal(r.ai.searchBotsAllowed, 8)
   assert.deepEqual(ids(r), ['ai-bot-access'])
   assert.equal(r.findings[0].severity, 'info')
 })
@@ -84,6 +84,10 @@ test('entity markup is a homepage check', () => {
   assert.ok(ids(home).includes('ai-entity-markup'))
   const withOrg = runChecks(page({ pathname: '/', url: 'https://example.com/', canonical: 'https://example.com/', jsonLd: [JSON.stringify({ '@type': 'Organization', name: 'X' })] }), site())
   assert.ok(!ids(withOrg).includes('ai-entity-markup'))
+  for (const type of ['RealEstateAgent', 'LegalService', 'AccountingService', 'https://schema.org/Dentist']) {
+    const r = runChecks(page({ pathname: '/', url: 'https://example.com/', canonical: 'https://example.com/', jsonLd: [JSON.stringify({ '@type': type, name: 'X' })] }), site())
+    assert.ok(!ids(r).includes('ai-entity-markup'), type)
+  }
   assert.ok(!ids(runChecks(page(), site())).includes('ai-entity-markup'))
 })
 
@@ -92,6 +96,13 @@ test('answer structure needs 400 words and no FAQ or question headings', () => {
   assert.ok(ids(runChecks(flat, site())).includes('ai-answer-structure'))
   assert.ok(!ids(runChecks({ ...flat, wordCount: 399 }, site())).includes('ai-answer-structure'))
   assert.ok(!ids(runChecks({ ...flat, jsonLd: [JSON.stringify({ '@type': 'FAQPage' })] }, site())).includes('ai-answer-structure'))
+})
+
+test('campaign tags on the address are not part of it', () => {
+  const url = 'https://example.com/guide?utm_source=google&gclid=1'
+  const r = runChecks(page({ url, canonical: 'https://example.com/guide', hreflang: [{ lang: 'en', href: 'https://example.com/guide' }, { lang: 'x-default', href: 'https://example.com/guide' }] }), site())
+  assert.deepEqual(ids(r), [])
+  assert.ok(ids(runChecks(page({ url: 'https://example.com/guide?page=2', canonical: 'https://example.com/guide' }), site())).includes('canonical'))
 })
 
 test('extractability is flagged below 50 on indexable pages only', () => {
@@ -138,14 +149,14 @@ test('export JSON page record has the export-spec field set', () => {
   const expected = ['url', 'finalUrl', 'statusCode', 'contentType', 'depth', 'indexable', 'title', 'titleLength', 'metaDescription', 'metaLength', 'canonical', 'htmlLang', 'robotsMeta', 'xRobotsTag', 'h1Count', 'wordCount', 'linksInternal', 'linksExternal', 'imageCount', 'imagesMissingAlt', 'responseTimeMs', 'byteSize', 'rendered', 'redirectHops', 'fetchError', 'schemaBlocks', 'hreflangCount', 'contentFingerprint', 'findingsCount']
   assert.deepEqual(Object.keys(out.pages[0]), expected)
   assert.equal(out.pages[0].titleLength, p.title.length)
-  assert.equal(out.aiVisibility.crawlers.length, 23)
+  assert.equal(out.aiVisibility.crawlers.length, 24)
 })
 
 test('markdown report names the score, the crawlers and the fix links', () => {
   const p = page(), s = site({ robotsTxt: 'User-agent: *\nDisallow: /\n' })
   const md = toMarkdown(p, s, runChecks(p, s))
   assert.match(md, /Extractability score: \*\*65\/100\*\*/)
-  assert.match(md, /AI search crawlers allowed: 0 of 7/)
+  assert.match(md, /AI search crawlers allowed: 0 of 8/)
   assert.match(md, /ai-bot-access/)
   assert.match(md, /crawlcove\.com\/tools\/ai-crawler-access-checker\?utm_source=chrome/)
   assert.ok(!md.includes('—'), 'house style: no em dashes')

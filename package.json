@@ -1,6 +1,6 @@
 {
   "name": "crawlcove-chrome-extension",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "private": true,
   "description": "SEO Chrome extension with an AI visibility check: on-page SEO audit of the current tab plus which AI crawlers can read it, snippet blocks, llms.txt and an extractability score. Mirrors the Crawl Cove desktop crawler's checks.",
   "type": "module",

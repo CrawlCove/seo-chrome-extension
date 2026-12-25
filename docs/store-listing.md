@@ -24,7 +24,7 @@ product names.
 Check the page you are on for SEO problems, and see whether AI answer engines can read and quote it.
 
 AI ANSWER VISIBILITY
-The extractability score, from 0 to 100, estimates how cleanly an AI answer engine can lift an answer from the page. The extension reads the site's robots.txt for this exact path and shows which of 23 known AI crawlers are allowed or blocked, grouped by purpose, so you can tell a block that costs citations from a deliberate training opt-out. It also flags snippet controls that hide the page from AI summaries, and tells you whether the site has an llms.txt file.
+The extractability score, from 0 to 100, estimates how cleanly an AI answer engine can lift an answer from the page. The extension reads the site's robots.txt for this exact path and shows which of 24 known AI crawlers are allowed or blocked, grouped by purpose, so you can tell a block that costs citations from a deliberate training opt-out. It also flags snippet controls that hide the page from AI summaries, and tells you whether the site has an llms.txt file.
 
 ON-PAGE SEO CHECKS
 The checks cover the title and meta description with a search result preview, canonical and indexing tags, heading order, structured data, thin content, image alt text and internal links. Each finding shows the evidence from the page and links to how to fix it.
