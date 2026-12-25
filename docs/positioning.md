@@ -11,7 +11,7 @@ Overviews cite this page?"
 
 ## The wedge
 
-1. **AI answer visibility, on the page you are looking at.** 23 named AI
+1. **AI answer visibility, on the page you are looking at.** 24 named AI
    crawlers, allowed or blocked, graded by what each one is for. Snippet
    blocks that silently remove pages from AI Overviews. llms.txt. An
    extractability score with the five signals spelled out. None of the

@@ -2,10 +2,10 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { AI_BOTS, parseRobotsGroups, botBlockedAtRoot, botAccess, pathAllowedFor } from '../lib/aiBots.js'
 
-test('registry has 23 crawlers across three purposes', () => {
-  assert.equal(AI_BOTS.length, 23)
-  assert.equal(AI_BOTS.filter((b) => b.purpose === 'search').length, 7)
-  assert.equal(new Set(AI_BOTS.map((b) => b.token)).size, 23)
+test('registry has 24 crawlers across three purposes', () => {
+  assert.equal(AI_BOTS.length, 24)
+  assert.equal(AI_BOTS.filter((b) => b.purpose === 'search').length, 8)
+  assert.equal(new Set(AI_BOTS.map((b) => b.token)).size, 24)
 })
 
 test('consecutive User-agent lines share one group; a rule line closes it', () => {
@@ -47,6 +47,25 @@ test('botAccess marks root, path and wildcard blocks', () => {
   assert.equal(ppl.pathBlocked, true)
   assert.equal(ppl.viaWildcard, true)
   assert.equal(ppl.allowed, false)
+})
+
+test('several groups for one crawler are read as one, as Google reads them', () => {
+  const a = botAccess('User-agent: *\nDisallow: /tmp/\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: *\nDisallow: /\n', '/')
+  assert.equal(a.find((b) => b.token === 'PerplexityBot').rootBlocked, true)
+  assert.equal(a.find((b) => b.token === 'GPTBot').allowed, true)
+})
+
+test('reads the spellings Google accepts', () => {
+  for (const body of ['User-agent: *\nDisallow: /*\n', '\uFEFFUser-agent: *\rDisallow: /\r', 'User agent: *\nDissallow: /\n', 'User-agent: GPTBot/1.0\nDisallow: /\n', 'User-agent GPTBot\nDisallow /\n']) {
+    assert.equal(botAccess(body, '/').find((b) => b.token === 'GPTBot').rootBlocked, true, body)
+  }
+  assert.ok(!pathAllowedFor(parseRobotsGroups('User-agent: *\nDisallow: /caf%c3%a9/'), 'GPTBot', '/caf%C3%A9/menu'))
+})
+
+test('a page in an allowed folder of a closed site is allowed', () => {
+  const body = 'User-agent: *\nDisallow: /\nAllow: /blog/\n'
+  assert.ok(botAccess(body, '/blog/post').every((b) => b.allowed && !b.rootBlocked))
+  assert.ok(botAccess(body, '/').every((b) => b.rootBlocked))
 })
 
 test('no robots.txt means every crawler is allowed', () => {

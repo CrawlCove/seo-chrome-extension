@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.2.0 (2026-12-25)
+
+Checked against 650 real business pages and 1,681 real robots.txt files.
+
+- Schema: a business type such as RealEstateAgent, LegalService or Dentist now
+  counts as organisation markup. Home pages that had it were told they had none.
+- Schema tab: asks only for what Google asks for. An Organization or Article
+  has nothing required, a rating may carry `reviewCount` or `ratingCount`, a
+  service listed under `makesOffer` needs no price, and common business types
+  follow the LocalBusiness rules.
+- AI crawlers: Meta-WebIndexer added (24 in all). Several robots.txt groups for
+  one crawler are read as one, `Disallow: /*` counts as the whole site, and the
+  misspellings Google accepts are read. A page in an allowed folder of a closed
+  site now shows as allowed.
+- Campaign tags in the address (`utm_`, `gclid`) no longer make the canonical
+  or the hreflang set look wrong.
+- `og:` tags written with `name=` instead of `property=` are read.
+
 ## 1.1.0 (2026-10-25)
 
 For people who do this all day.

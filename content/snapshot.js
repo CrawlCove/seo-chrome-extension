@@ -13,7 +13,8 @@
     return el ? (el.getAttribute('content') ?? '') : null
   }
   const prop = (name) => {
-    const el = doc.querySelector(`meta[property="${name}" i]`)
+    // Some themes write name="og:title"; link previews read that too.
+    const el = doc.querySelector(`meta[property="${name}" i], meta[name="${name}" i]`)
     return el ? (el.getAttribute('content') ?? '') : null
   }
   const text = (el) => (el.textContent ?? '').replace(/\s+/g, ' ').trim()
