@@ -37,6 +37,20 @@ try {
   assert.equal(apart.links.list[0].text, 'Read more')
   await lines.close()
 
+  // An open cookie window, dropdown choices and carousel copies are on screen, and are not the page's copy.
+  const own = '<h1>Boiler repairs</h1><p>We mend boilers in Leeds.</p>'
+  const extra = '<div id="CybotCookiebotDialog"><h2>This website uses cookies</h2><p>We use cookies to personalise content.</p><select><option>English</option></select></div>'
+    + '<select><option>Leeds</option><option>York and Harrogate</option></select><div class="slick-cloned"><h3>Kind words</h3></div>'
+    + '<div id="onetrust-consent-sdk" style="display:none"><h2>Privacy centre</h2></div>'
+  const counted = await browser.newPage()
+  for (const html of [own, own + extra]) {
+    await counted.setContent(html)
+    const got = await counted.evaluate(readFileSync(join(ROOT, 'content/snapshot.js'), 'utf8'))
+    assert.equal(got.wordCount, 7, `own words only, got ${got.wordCount}`)
+    assert.deepEqual(got.headings.map((h) => h.text), ['Boiler repairs'])
+  }
+  await counted.close()
+
   const page = await browser.newPage()
   await page.goto('http://127.0.0.1:8098/fixture.html')
   const snapshot = await page.evaluate(readFileSync(join(ROOT, 'content/snapshot.js'), 'utf8'))

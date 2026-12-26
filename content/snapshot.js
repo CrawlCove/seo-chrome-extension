@@ -43,7 +43,14 @@
     try { return new URL(u).hostname.replace(/^www\./, '') === host } catch { return false }
   }
 
-  const headings = [...doc.querySelectorAll('h1, h2, h3, h4, h5, h6')].map((h) => ({
+  // Not the page's own copy: the windows of the common cookie tools, the choices of a dropdown and the
+  // copies a carousel makes of its slides. The Crawl Cove app and the tools on crawlcove.com leave the
+  // same ones out, so all three give a page one word count.
+  const NOTICES = '#CybotCookiebotDialog, #onetrust-consent-sdk, #qc-cmp2-container, #didomi-host, #usercentrics-root, #usercentrics-cmp-ui, #cmplz-cookiebanner-container, #BorlabsCookieBox, #iubenda-cs-banner, #cookiescript_injected, #termly-code-snippet-support, #moove_gdpr_cookie_info_bar, #moove_gdpr_cookie_modal, #cookie-law-info-bar, #cliSettingsPopup, #shopify-pc__banner, #consent-manager, #acris--page-wrap--cookie-permission, #consent_manager-background, #stcm-wrapper, #trustarc-root, #ccc[role="region"], .cky-consent-container, .cky-modal, .osano-cm-window, .fc-consent-root, .acris-cookie-consent, .avia-cookie-consent-wrap, .cc-individual-cookie-settings, .ccm-root, .cookiefirst-root, [fs-cc="banner"], [fs-cc="preferences"], [data-aid="FOOTER_COOKIE_BANNER_RENDERED"], div[consent-skip-blocker][data-bg]'
+  const COPIES = '.slick-cloned, .swiper-slide-duplicate, .owl-item.cloned, .splide__slide--clone, .flickity-clone, .glide__slide--clone'
+  const NOT_COPY = `${NOTICES}, ${COPIES}, select, datalist, .iti__country-list`
+
+  const headings = [...doc.querySelectorAll('h1, h2, h3, h4, h5, h6')].filter((h) => !h.closest(`${NOTICES}, ${COPIES}`)).map((h) => ({
     level: Number(h.tagName[1]),
     text: text(h).slice(0, 200)
   }))
@@ -59,7 +66,13 @@
     return n
   }
   /* words:end */
-  const wordCount = doc.body ? countWords(doc.body.innerText || '') : 0
+  let wordCount = doc.body ? countWords(doc.body.innerText || '') : 0
+  for (const el of doc.querySelectorAll(NOT_COPY)) {
+    // innerText of a hidden element is all its text, and the body's never held it.
+    if (el.parentElement?.closest(NOT_COPY) || !el.getClientRects().length) continue
+    wordCount -= countWords(el.innerText || '')
+  }
+  wordCount = Math.max(0, wordCount)
 
   const VAGUE = new Set(['click here', 'here', 'read more', 'more', 'learn more', 'link', 'this', 'this page', 'continue', 'details'])
   const anchors = [...doc.querySelectorAll('a[href]')]

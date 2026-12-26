@@ -4,6 +4,9 @@
 
 - A heading or link on two lines keeps its words apart. "Opening<br>hours" was
   shown as "Openinghours", and a link made of blocks as "Readmore".
+- An open cookie window, the choices of a dropdown and the copies a carousel
+  makes of its slides no longer add to the word count, and the headings of a
+  cookie window are not headings of the page.
 
 ## 1.2.1 (2026-12-25)
 
