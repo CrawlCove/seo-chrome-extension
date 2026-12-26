@@ -74,7 +74,36 @@
   }
   wordCount = Math.max(0, wordCount)
 
-  const VAGUE = new Set(['click here', 'here', 'read more', 'more', 'learn more', 'link', 'this', 'this page', 'continue', 'details'])
+  // The Crawl Cove app's list (non-descriptive-anchor-text), in its order.
+  const VAGUE = new Set([
+    'click here', 'here', 'read more', 'more', 'learn more', 'this', 'this page', 'link', 'click', 'read', 'continue',
+    'continue reading', 'details', 'more details', 'more info', 'find out more', 'see more', 'view', 'view more', 'go',
+    'go here', 'this link', 'read this', 'view all', 'discover more', 'view details', 'view full details', 'explore',
+    'more information',
+    // German
+    'hier', 'hier klicken', 'klicken sie hier', 'mehr', 'mehr erfahren', 'mehr informationen', 'mehr infos',
+    'mehr lesen', 'weiterlesen', 'alle anzeigen', 'jetzt entdecken',
+    // French
+    'ici', 'cliquez ici', 'en savoir plus', 'lire la suite', 'voir plus',
+    // Spanish
+    'aquí', 'haz clic aquí', 'más información', 'leer más', 'saber más', 'ver más',
+    // Italian
+    'clicca qui', 'scopri di più', 'leggi di più', 'leggi tutto', 'vedi tutti', 'vedi tutte', 'approfondisci',
+    // Portuguese
+    'clique aqui', 'saiba mais', 'leia mais', 'ver mais', 'veja mais',
+    // Dutch
+    'klik hier', 'lees meer', 'lees verder', 'bekijk alles',
+    // Polish
+    'więcej', 'czytaj więcej', 'zobacz więcej', 'dowiedz się więcej', 'zobacz wszystkie',
+    // Swedish, Danish
+    'klicka här', 'läs mer', 'læs mere',
+    // Russian
+    'подробнее', 'узнать больше', 'читать далее',
+    // Japanese, Korean
+    'こちら', '詳しくはこちら', '詳細はこちら', '続きを読む', '자세히 보기'
+  ])
+  const plain = (t) => t.normalize('NFC').toLowerCase().replace(/^[\s.,!?»›→…"'`()«‹<>]+|[\s.,!?»›→…"'`()«‹<>]+$/g, '')
+  const here = location.href.split('#')[0]
   const anchors = [...doc.querySelectorAll('a[href]')]
   let internal = 0, external = 0, nofollowInternal = 0, nofollowExternal = 0
   const vagueAnchors = []
@@ -93,8 +122,8 @@
       internal++
       internalHrefs.add(url.split('#')[0])
       if (nofollow) nofollowInternal++
-      const low = label.toLowerCase()
-      if (low && VAGUE.has(low) && vagueAnchors.length < 10) vagueAnchors.push({ text: low, href: url })
+      const low = plain(label)
+      if (VAGUE.has(low) && url.split('#')[0] !== here && vagueAnchors.length < 10) vagueAnchors.push({ text: low, href: url })
     } else {
       external++
       if (nofollow) nofollowExternal++

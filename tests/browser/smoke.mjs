@@ -51,6 +51,13 @@ try {
   }
   await counted.close()
 
+  const vague = await browser.newPage()
+  await vague.goto('http://127.0.0.1:8098/fixture.html')
+  await vague.evaluate(() => { document.body.innerHTML = '<a href="/a">Read more →</a><a href="/b">View all</a><a href="/c">Mehr erfahren</a><a href="/d">View all plumbing services</a><a href="#top">Link</a><a href="/fixture.html#top">Link</a>' })
+  const labels = await vague.evaluate(readFileSync(join(ROOT, 'content/snapshot.js'), 'utf8'))
+  assert.deepEqual(labels.links.vagueAnchors.map((a) => a.text), ['read more', 'view all', 'mehr erfahren'])
+  await vague.close()
+
   const page = await browser.newPage()
   await page.goto('http://127.0.0.1:8098/fixture.html')
   const snapshot = await page.evaluate(readFileSync(join(ROOT, 'content/snapshot.js'), 'utf8'))
