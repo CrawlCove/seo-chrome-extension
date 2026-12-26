@@ -10,6 +10,11 @@
 - Vague link text reads the same 83 labels as the Crawl Cove app, in 13
   languages ("view all", "mehr erfahren"), also with an arrow beside them
   ("Read more →"). A link back to the page it sits on is left out.
+- Four checks follow the Crawl Cove app's rules. Nofollow is not questioned on
+  login, basket and search pages, files and links with a query. The first image
+  counts as lazy only when it is on screen before scrolling. One heading that
+  asks a question is enough for answer structure. A single hreflang tag that
+  names the page itself is not a problem.
 
 ## 1.2.1 (2026-12-25)
 

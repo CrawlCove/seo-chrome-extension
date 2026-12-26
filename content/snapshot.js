@@ -109,6 +109,12 @@
   const vagueAnchors = []
   const internalHrefs = new Set()
   const linkList = []
+  // Nofollow is right on a login, basket or search page, on a file and on a link that carries a query
+  // (share, reply, filter); and it holds nothing back when the page also links there without it.
+  const nofollowed = new Set(), followed = new Set()
+  const nofollowIsRight = (u) => u.search !== '' || u.hash.toLowerCase() === '#respond'
+    || /\.(jpe?g|png|gif|webp|avif|svg|bmp|ico|pdf|docx?|xlsx?|pptx?|odt|csv|zip|mp4|webm|mp3|ics|vcf)$/i.test(u.pathname)
+    || /\/(log-?in|sign-?in|sign-?up|register|log-?out|(my-?)?account|basket|cart|checkout|wish-?list|favou?rites|search|wp-login\.php|wp-admin)(\/|$)/i.test(u.pathname)
   for (const a of anchors) {
     const href = a.getAttribute('href') || ''
     if (/^(#|mailto:|tel:|javascript:)/i.test(href)) continue
@@ -122,6 +128,9 @@
       internal++
       internalHrefs.add(url.split('#')[0])
       if (nofollow) nofollowInternal++
+      const target = url.split('#')[0]
+      if (!nofollow) followed.add(target)
+      else if (target !== here && !nofollowIsRight(new URL(url))) nofollowed.add(target)
       const low = plain(label)
       if (VAGUE.has(low) && url.split('#')[0] !== here && vagueAnchors.length < 10) vagueAnchors.push({ text: low, href: url })
     } else {
@@ -134,8 +143,13 @@
   const imgs = [...doc.querySelectorAll('img')]
   const missingAlt = imgs.filter((i) => !i.hasAttribute('alt')).length
   const emptyAlt = imgs.filter((i) => i.hasAttribute('alt') && i.getAttribute('alt').trim() === '').length
-  const firstImg = imgs.find((i) => (i.getAttribute('src') || i.getAttribute('data-src')) && !/^data:/.test(i.getAttribute('src') || ''))
-  const firstImageLazy = !!firstImg && (firstImg.getAttribute('loading') || '').toLowerCase() === 'lazy'
+  // The first image a visitor sees: on screen before any scrolling, not a tracking pixel, not an icon.
+  const declared = (i, side) => parseInt(i.getAttribute(side) ?? '', 10)
+  const firstImg = imgs.find((i) => (i.getAttribute('src') || i.getAttribute('data-src')) && !/^data:/.test(i.getAttribute('src') || '')
+    && !(declared(i, 'width') <= 1 || declared(i, 'height') <= 1) && i.getClientRects().length > 0)
+  const seenFirst = !!firstImg && !(declared(firstImg, 'width') <= 48 && declared(firstImg, 'height') <= 48)
+    && firstImg.getBoundingClientRect().top + window.scrollY < window.innerHeight
+  const firstImageLazy = seenFirst && (firstImg.getAttribute('loading') || '').toLowerCase() === 'lazy'
   const imageList = imgs.slice(0, 500).map((i) => ({
     src: abs(i.currentSrc || i.getAttribute('src') || i.getAttribute('data-src') || '') || '',
     alt: i.hasAttribute('alt') ? i.getAttribute('alt') : null,
@@ -220,7 +234,7 @@
     headings,
     h1Count: h1s.length,
     wordCount,
-    links: { internal, external, nofollowInternal, nofollowExternal, uniqueInternal: internalHrefs.size, vagueAnchors, list: linkList },
+    links: { internal, external, nofollowInternal, nofollowQuestioned: [...nofollowed].filter((u) => !followed.has(u)).length, nofollowExternal, uniqueInternal: internalHrefs.size, vagueAnchors, list: linkList },
     images: { count: imgs.length, missingAlt, emptyAlt, firstImageLazy, list: imageList },
     perf,
     bodyText,
