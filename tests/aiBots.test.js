@@ -17,6 +17,18 @@ test('consecutive User-agent lines share one group; a rule line closes it', () =
   assert.ok(!botBlockedAtRoot(g, 'OAI-SearchBot'))
 })
 
+test('a Crawl-delay or Sitemap line does not end a list of user agents', () => {
+  const g = parseRobotsGroups('User-agent: ClaudeBot\nCrawl-delay: 5\nSitemap: https://a.test/s.xml\n\nUser-agent: GPTBot\nDisallow: /\n')
+  assert.equal(g.length, 1)
+  assert.ok(botBlockedAtRoot(g, 'ClaudeBot'))
+})
+
+test('a group with only a Crawl-delay is still its own group', () => {
+  const g = parseRobotsGroups('User-agent: *\nDisallow: /\n\nUser-agent: ClaudeBot\nCrawl-delay: 5\n')
+  assert.ok(!botBlockedAtRoot(g, 'ClaudeBot'))
+  assert.ok(botBlockedAtRoot(g, 'GPTBot'))
+})
+
 test('a bot-specific group wins over the wildcard', () => {
   const g = parseRobotsGroups('User-agent: *\nDisallow: /\n\nUser-agent: PerplexityBot\nDisallow:\n')
   assert.ok(botBlockedAtRoot(g, 'GPTBot'))

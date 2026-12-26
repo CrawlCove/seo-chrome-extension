@@ -17,6 +17,8 @@
   names the page itself is not a problem.
 - A noindex in a second robots tag, or in an `X-Robots-Tag` header written for
   `googlebot`, is found. A header written for another crawler is not counted.
+- A `Crawl-delay` line between two crawlers in robots.txt no longer hides that the
+  second one's rules apply to the first as well.
 
 ## 1.2.1 (2026-12-25)
 
