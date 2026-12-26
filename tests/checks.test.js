@@ -168,3 +168,14 @@ test('no em dashes anywhere in user-facing copy', async () => {
     assert.ok(!readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').includes('—'), f)
   }
 })
+
+test('one question heading, one hreflang tag to the page itself and a right nofollow are no findings', () => {
+  const heads = [{ level: 1, text: 'Boilers' }, { level: 2, text: 'What does a service cost?' }, { level: 2, text: 'How we work' }]
+  assert.ok(!ids(runChecks(page({ headings: heads, jsonLd: [] }), site())).includes('ai-answer-structure'))
+  assert.ok(ids(runChecks(page({ headings: heads.filter((h) => !h.text.endsWith('?')), jsonLd: [] }), site())).includes('ai-answer-structure'))
+  assert.ok(!ids(runChecks(page({ hreflang: [{ lang: 'en', href: 'https://example.com/guide' }] }), site())).includes('hreflang'))
+  assert.ok(ids(runChecks(page({ hreflang: [{ lang: 'fr', href: 'https://example.com/fr' }] }), site())).includes('hreflang'))
+  const links = { ...page().links, nofollowInternal: 3 }
+  assert.ok(!ids(runChecks(page({ links: { ...links, nofollowQuestioned: 0 } }), site())).includes('nofollow-internal-link'))
+  assert.ok(ids(runChecks(page({ links: { ...links, nofollowQuestioned: 1 } }), site())).includes('nofollow-internal-link'))
+})
