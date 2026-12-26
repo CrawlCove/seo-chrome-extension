@@ -8,6 +8,9 @@
   const abs = (href) => {
     try { return new URL(href, doc.baseURI).href } catch { return null }
   }
+  // A theme and a plugin can each write a robots tag; Google obeys the strictest, so all of them are read.
+  const everyMeta = (name) => [...doc.querySelectorAll('meta[name]')].filter((m) => m.name.trim().toLowerCase() === name)
+    .map((m) => (m.getAttribute('content') || '').trim()).filter(Boolean).join(', ') || null
   const meta = (name) => {
     const el = doc.querySelector(`meta[name="${name}" i]`)
     return el ? (el.getAttribute('content') ?? '') : null
@@ -227,8 +230,8 @@
     title: title ? text(title) : null,
     metaDescription: meta('description'),
     canonical,
-    robotsMeta: meta('robots'),
-    googlebotMeta: meta('googlebot'),
+    robotsMeta: everyMeta('robots'),
+    googlebotMeta: everyMeta('googlebot'),
     htmlLang: doc.documentElement.getAttribute('lang'),
     viewport: meta('viewport'),
     headings,
