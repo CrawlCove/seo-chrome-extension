@@ -17,7 +17,25 @@
     const el = doc.querySelector(`meta[property="${name}" i], meta[name="${name}" i]`)
     return el ? (el.getAttribute('content') ?? '') : null
   }
-  const text = (el) => (el.textContent ?? '').replace(/\s+/g, ' ').trim()
+  // textContent joins two lines of a heading into one word ("Openinghours"), and
+  // innerText changes the letters when CSS sets capitals. So: the source text, with
+  // a space wherever the browser starts a new line or box.
+  const text = (el) => {
+    const parts = []
+    const read = (node) => {
+      for (const child of node.childNodes) {
+        if (child.nodeType === 3) { parts.push(child.data); continue }
+        if (child.nodeType !== 1 || /^(script|style|template)$/i.test(child.tagName)) continue
+        const apart = /^br$/i.test(child.tagName) || !/^(inline|contents|ruby|none)/.test(getComputedStyle(child).display)
+        if (apart) parts.push(' ')
+        read(child)
+        if (apart) parts.push(' ')
+      }
+    }
+    if (el.childElementCount) read(el)
+    else parts.push(el.textContent ?? '')
+    return parts.join('').replace(/\s+/g, ' ').trim()
+  }
 
   const pageUrl = new URL(location.href)
   const host = pageUrl.hostname.replace(/^www\./, '')

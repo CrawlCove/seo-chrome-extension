@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- A heading or link on two lines keeps its words apart. "Opening<br>hours" was
+  shown as "Openinghours", and a link made of blocks as "Readmore".
+
 ## 1.2.1 (2026-12-25)
 
 - Word count reads Chinese, Japanese, Thai, Lao, Khmer and Burmese. These have
