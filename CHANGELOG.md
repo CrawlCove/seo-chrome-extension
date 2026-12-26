@@ -15,6 +15,8 @@
   counts as lazy only when it is on screen before scrolling. One heading that
   asks a question is enough for answer structure. A single hreflang tag that
   names the page itself is not a problem.
+- A noindex in a second robots tag, or in an `X-Robots-Tag` header written for
+  `googlebot`, is found. A header written for another crawler is not counted.
 
 ## 1.2.1 (2026-12-25)
 

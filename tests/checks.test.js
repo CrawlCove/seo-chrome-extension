@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { runChecks, CHECK_TITLES, isSnippetBlocked } from '../lib/checks.js'
+import { runChecks, CHECK_TITLES, isSnippetBlocked, isNoindex, headerForGoogle } from '../lib/checks.js'
 import { toExportJson, toMarkdown } from '../lib/report.js'
 import { fixUrl } from '../lib/links.js'
 import { page, site } from './fixtures.js'
@@ -178,4 +178,12 @@ test('one question heading, one hreflang tag to the page itself and a right nofo
   const links = { ...page().links, nofollowInternal: 3 }
   assert.ok(!ids(runChecks(page({ links: { ...links, nofollowQuestioned: 0 } }), site())).includes('nofollow-internal-link'))
   assert.ok(ids(runChecks(page({ links: { ...links, nofollowQuestioned: 1 } }), site())).includes('nofollow-internal-link'))
+})
+
+test('an X-Robots-Tag rule counts when it is for Google or for everyone', () => {
+  for (const [header, want] of [['noindex', true], ['googlebot: noindex', true], ['otherbot: nofollow, googlebot: none', true], ['otherbot: noindex, nofollow', false], ['max-image-preview: none', false], [null, false]]) {
+    assert.equal(isNoindex(headerForGoogle(header)), want, String(header))
+  }
+  assert.ok(ids(runChecks(page(), site({ xRobotsTag: 'googlebot: noindex' }))).includes('robots-noindex'))
+  assert.ok(!ids(runChecks(page(), site({ xRobotsTag: 'otherbot: nosnippet, noindex' }))).some((id) => id === 'robots-noindex' || id === 'ai-snippet-blocked'))
 })
