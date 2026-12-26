@@ -7,6 +7,9 @@
 - An open cookie window, the choices of a dropdown and the copies a carousel
   makes of its slides no longer add to the word count, and the headings of a
   cookie window are not headings of the page.
+- Vague link text reads the same 83 labels as the Crawl Cove app, in 13
+  languages ("view all", "mehr erfahren"), also with an arrow beside them
+  ("Read more →"). A link back to the page it sits on is left out.
 
 ## 1.2.1 (2026-12-25)
 
