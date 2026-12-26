@@ -30,6 +30,13 @@ const server = createServer((req, res) => {
 
 const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM })
 try {
+  const lines = await browser.newPage()
+  await lines.setContent('<h1>Opening<br>hours</h1><h2>fast<b>er</b> <span>P</span><span>rivacy</span></h2><a href="https://example.com/x"><div>Read</div><div>more</div></a>')
+  const apart = await lines.evaluate(readFileSync(join(ROOT, 'content/snapshot.js'), 'utf8'))
+  assert.deepEqual(apart.headings.map((h) => h.text), ['Opening hours', 'faster Privacy'])
+  assert.equal(apart.links.list[0].text, 'Read more')
+  await lines.close()
+
   const page = await browser.newPage()
   await page.goto('http://127.0.0.1:8098/fixture.html')
   const snapshot = await page.evaluate(readFileSync(join(ROOT, 'content/snapshot.js'), 'utf8'))
