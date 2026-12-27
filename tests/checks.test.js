@@ -187,3 +187,13 @@ test('an X-Robots-Tag rule counts when it is for Google or for everyone', () => 
   assert.ok(ids(runChecks(page(), site({ xRobotsTag: 'googlebot: noindex' }))).includes('robots-noindex'))
   assert.ok(!ids(runChecks(page(), site({ xRobotsTag: 'otherbot: nosnippet, noindex' }))).some((id) => id === 'robots-noindex' || id === 'ai-snippet-blocked'))
 })
+
+test('a lang that names another language than the text is reported', () => {
+  const bodyText = 'Wir sind für Sie da: unsere Werkstatt ist auf Räder spezialisiert, und wir reparieren auch im Winter. Der Service ist mit dem Kauf nicht zu Ende.'
+  const lang = (htmlLang, text = bodyText) => runChecks(page({ title: 'Werkstatt', metaDescription: null, htmlLang, bodyText: text }), site()).findings.find((x) => x.checkId === 'html-lang')
+  assert.match(JSON.stringify(lang('en-US')), /says English, but the text on this page is in German/)
+  assert.match(JSON.stringify(lang(null)), /lang=\\"de\\"/)
+  for (const fine of ['de', 'de-CH', 'cy']) assert.equal(lang(fine), undefined, fine)
+  assert.equal(lang('en', bodyText + ' The shop is open and you can call us with your order from Monday.'), undefined, 'two languages')
+  assert.equal(lang('en', 'Unser Team'), undefined, 'too few words')
+})

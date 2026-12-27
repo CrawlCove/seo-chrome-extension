@@ -56,6 +56,10 @@ try {
   await vague.evaluate(() => { document.body.innerHTML = '<a href="/a">Read more →</a><a href="/b">View all</a><a href="/c">Mehr erfahren</a><a href="/d">View all plumbing services</a><a href="#top">Link</a><a href="/fixture.html#top">Link</a>' })
   const labels = await vague.evaluate(readFileSync(join(ROOT, 'content/snapshot.js'), 'utf8'))
   assert.deepEqual(labels.links.vagueAnchors.map((a) => a.text), ['read more', 'view all', 'mehr erfahren'])
+  await vague.evaluate(() => { document.body.innerHTML = '<a href="/x/details">Details</a><a href="/y">Details</a><a href="/z">En savoir +</a>' + ['/en/mi-cuenta/', '/Warenkorb.html', '/imunify-bot-check', '/my-account-2/', '/es/iniciar-sesión', '/news/kasse', '/about'].map((u) => `<a rel="nofollow" href="${u}">x</a>`).join('') })
+  const right = await vague.evaluate(readFileSync(join(ROOT, 'content/snapshot.js'), 'utf8'))
+  assert.deepEqual(right.links.vagueAnchors.map((a) => a.text), ['details', 'en savoir'])
+  assert.equal(right.links.nofollowQuestioned, 2, '/news/kasse and /about')
   await vague.evaluate(() => document.head.insertAdjacentHTML('beforeend', '<meta name="robots" content="index"><meta name="Robots" content="noindex">'))
   assert.match((await vague.evaluate(readFileSync(join(ROOT, 'content/snapshot.js'), 'utf8'))).robotsMeta, /index, noindex$/)
   // Nofollow on a login, a file, a query link, this page or a page also linked without it is not questioned.
