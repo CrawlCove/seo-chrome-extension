@@ -19,6 +19,8 @@
   `googlebot`, is found. A header written for another crawler is not counted.
 - A `Crawl-delay` line between two crawlers in robots.txt no longer hides that the
   second one's rules apply to the first as well.
+- A Chinese, Japanese or Korean title is no longer called short for having few
+  characters. Each counts as two letters, as wide as a result draws it.
 
 ## 1.2.1 (2026-12-25)
 
