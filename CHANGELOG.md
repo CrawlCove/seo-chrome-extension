@@ -7,9 +7,10 @@
 - An open cookie window, the choices of a dropdown and the copies a carousel
   makes of its slides no longer add to the word count, and the headings of a
   cookie window are not headings of the page.
-- Vague link text reads the same 83 labels as the Crawl Cove app, in 13
+- Vague link text reads the same 107 labels as the Crawl Cove app, in 13
   languages ("view all", "mehr erfahren"), also with an arrow beside them
-  ("Read more →"). A link back to the page it sits on is left out.
+  ("Read more →"). A link back to the page it sits on is left out, and so is a
+  label that is the page's own name ("Details" opening /details).
 - Four checks follow the Crawl Cove app's rules. Nofollow is not questioned on
   login, basket and search pages, files and links with a query. The first image
   counts as lazy only when it is on screen before scrolling. One heading that
@@ -21,6 +22,11 @@
   second one's rules apply to the first as well.
 - A Chinese, Japanese or Korean title is no longer called short for having few
   characters. Each counts as two letters, as wide as a result draws it.
+- A `lang` that names another language than the text is reported: `lang="en"` on a
+  French page. A page with no `lang` is told which language to write.
+- Nofollow is not questioned on login, basket and account pages in other
+  languages either, nor on `/imunify-bot-check`, a hidden link web hosts add to
+  catch bots.
 
 ## 1.2.1 (2026-12-25)
 
