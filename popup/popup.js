@@ -5,6 +5,7 @@ import { fixUrl, siteUrl } from '../lib/links.js'
 import { analyseKeyword, topPhrases, KEYWORD_WEIGHTS } from '../lib/keyword.js'
 import { inspectSchema } from '../lib/schema.js'
 import { quickLinks } from '../lib/quicklinks.js'
+import { displayWidth } from '../lib/words.js'
 import { toCsv } from '../lib/report.js'
 
 const $ = (id) => document.getElementById(id)
@@ -128,8 +129,8 @@ function render({ page, site, result }, tab) {
 
   const n = (v, bad) => `<span class="n ${bad ? 'bad' : ''}">(${v})</span>`
   const facts = [
-    ['Title', page.title ? `${esc(page.title)} ${n(page.title.length + ' chars', page.title.length < 30 || page.title.length > 60)}` : '<span class="n bad">none</span>'],
-    ['Description', page.metaDescription ? `${esc(page.metaDescription)} ${n(page.metaDescription.length + ' chars', page.metaDescription.length < 70 || page.metaDescription.length > 160)}` : '<span class="n bad">none</span>'],
+    ['Title', page.title ? `${esc(page.title)} ${n(page.title.length + ' chars', displayWidth(page.title) < 30 || displayWidth(page.title) > 60)}` : '<span class="n bad">none</span>'],
+    ['Description', page.metaDescription ? `${esc(page.metaDescription)} ${n(page.metaDescription.length + ' chars', displayWidth(page.metaDescription) < 70 || displayWidth(page.metaDescription) > 160)}` : '<span class="n bad">none</span>'],
     ['Canonical', page.canonical ? esc(page.canonical) : '<span class="n">none</span>'],
     ['Robots', esc([page.robotsMeta && `meta: ${page.robotsMeta}`, page.googlebotMeta && `googlebot: ${page.googlebotMeta}`, site.xRobotsTag && `header: ${site.xRobotsTag}`].filter(Boolean).join(' · ') || 'none')],
     ['Status', site.statusCode ?? 'unknown'],

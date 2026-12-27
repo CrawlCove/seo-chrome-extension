@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { countWords } from '../lib/words.js'
+import { countWords, displayWidth } from '../lib/words.js'
 import { analyseKeyword, countPhrase, normalise } from '../lib/keyword.js'
 
 test('words are counted in scripts with and without spaces', () => {
@@ -26,4 +26,10 @@ test('the focus keyword is found in any script', () => {
   assert.equal(countPhrase('東京のパン屋。東京で一番。', '東京'), 2)
   assert.equal(countPhrase('Title tags and a title tag, not titles', 'title tag'), 2)
   assert.equal(analyseKeyword('東京', { title: '東京のパン屋', bodyText: '東京のパン屋。', headings: [], pathname: '/' }).checks.title.pass, true)
+})
+
+test('wide characters count as two letters in a title', () => {
+  assert.equal(displayWidth('Bread'), 5)
+  assert.equal(displayWidth('面包'), 4)
+  assert.ok(displayWidth('서울 동네 빵집, 매일 아침 갓 구운 천연발효 빵') >= 30)
 })
