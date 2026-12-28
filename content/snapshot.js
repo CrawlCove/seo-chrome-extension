@@ -88,10 +88,17 @@
     'clicca qui', 'scopri di più', 'leggi di più', 'leggi tutto', 'vedi tutti', 'vedi tutte', 'approfondisci', 'qui', 'scopri', 'vedi tutto',
     'più informazioni', 'maggiori informazioni', 'clique aqui', 'saiba mais', 'leia mais', 'ver mais', 'veja mais', 'saber mais', 'ler mais',
     'ver tudo', 'aqui', 'mais informações', 'klik hier', 'lees meer', 'lees verder', 'bekijk alles', 'meer info', 'meer informatie', 'meer lezen',
-    'ontdek meer', 'więcej', 'czytaj więcej', 'zobacz więcej', 'dowiedz się więcej', 'zobacz wszystkie', 'klicka här', 'läs mer', 'læs mere',
-    'подробнее', 'узнать больше', 'читать далее', 'こちら', '詳しくはこちら', '詳細はこちら', '続きを読む', '자세히 보기'
+    'ontdek meer', 'więcej', 'czytaj więcej', 'zobacz więcej', 'dowiedz się więcej', 'zobacz wszystkie', 'zobacz', 'czytaj dalej',
+    'więcej informacji', 'tutaj', 'kliknij tutaj', 'klicka här', 'här', 'läs mer', 'se mer', 'visa mer', 'visa alla', 'mer information', 'læs mere',
+    'læs mere her', 'se mere', 'vis mere', 'se alle', 'klik her', 'les mer', 'vis mer', 'mer informasjon', 'klikk her', 'lue lisää', 'katso lisää',
+    'näytä lisää', 'näytä kaikki', 'lisätietoja', 'täältä', 'tästä', 'více', 'více informací', 'více info', 'zjistit více', 'číst více',
+    'číst dále', 'zobrazit', 'zobrazit více', 'zobrazit vše', 'chci vědět víc', 'zde', 'viac', 'viac informácií', 'zistiť viac', 'čítať viac',
+    'zobraziť viac', 'tovább', 'bővebben', 'részletek', 'megnézem', 'megtekintés', 'további információk', 'tudj meg többet', 'kattintson ide',
+    'devamı', 'devamını oku', 'detaylar', 'detaylı bilgi', 'daha fazla', 'daha fazla bilgi', 'tümünü gör', 'incele', 'tıklayın', 'tıklayınız',
+    'devami', 'devamini oku', 'detayli bilgi', 'tiklayin', 'tiklayiniz', 'подробнее', 'узнать больше', 'читать далее', 'こちら', '詳しくはこちら', '詳細はこちら',
+    '続きを読む', '자세히 보기'
   ])
-  const plain = (t) => t.normalize('NFC').toLowerCase().replace(/’/g, "'").replace(/^[\s.,!?»›→…"'`()«‹<>+]+|[\s.,!?»›→…"'`()«‹<>+]+$/g, '')
+  const plain = (t) => t.normalize('NFC').toLowerCase().replace(/i\u0307/g, 'i').replace(/’/g, "'").replace(/^[\s.,!?»›→…"'`()«‹<>+]+|[\s.,!?»›→…"'`()«‹<>+]+$/g, '')
   // "Details" that opens /details is that page's name, so it says where the link goes.
   const namesItsTarget = (label, u) => {
     if (!/^\p{L}+$/u.test(label) || ['here', 'more', 'this', 'hier', 'mehr', 'ici', 'aquí', 'qui', 'aqui'].includes(label)) return false

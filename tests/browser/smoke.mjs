@@ -53,9 +53,9 @@ try {
 
   const vague = await browser.newPage()
   await vague.goto('http://127.0.0.1:8098/fixture.html')
-  await vague.evaluate(() => { document.body.innerHTML = '<a href="/a">Read more →</a><a href="/b">View all</a><a href="/c">Mehr erfahren</a><a href="/d">View all plumbing services</a><a href="#top">Link</a><a href="/fixture.html#top">Link</a>' })
+  await vague.evaluate(() => { document.body.innerHTML = '<a href="/a">Read more →</a><a href="/b">View all</a><a href="/c">Mehr erfahren</a><a href="/e">Lue lisää</a><a href="/f">İncele</a><a href="/d">View all plumbing services</a><a href="#top">Link</a><a href="/fixture.html#top">Link</a>' })
   const labels = await vague.evaluate(readFileSync(join(ROOT, 'content/snapshot.js'), 'utf8'))
-  assert.deepEqual(labels.links.vagueAnchors.map((a) => a.text), ['read more', 'view all', 'mehr erfahren'])
+  assert.deepEqual(labels.links.vagueAnchors.map((a) => a.text), ['read more', 'view all', 'mehr erfahren', 'lue lisää', 'incele'])
   await vague.evaluate(() => { document.body.innerHTML = '<a href="/x/details">Details</a><a href="/y">Details</a><a href="/z">En savoir +</a>' + ['/en/mi-cuenta/', '/Warenkorb.html', '/imunify-bot-check', '/my-account-2/', '/es/iniciar-sesión', '/news/kasse', '/about'].map((u) => `<a rel="nofollow" href="${u}">x</a>`).join('') })
   const right = await vague.evaluate(readFileSync(join(ROOT, 'content/snapshot.js'), 'utf8'))
   assert.deepEqual(right.links.vagueAnchors.map((a) => a.text), ['details', 'en savoir'])
